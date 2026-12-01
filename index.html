@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f4f6fa;
+            font-family: Arial, sans-serif;
+            color: #172033;
+        }
+
+        /* Top Navbar */
+
+        .topbar {
+            background-color: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: bold;
+            color: #172033;
+        }
+
+        .brand span {
+            color: #4f46e5;
+        }
+
+        .search-box {
+            background-color: #f4f6fa;
+            padding: 10px 15px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            background: transparent;
+            width: 100%;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            background-color: #172033;
+            min-height: 85vh;
+            border-radius: 15px;
+            padding: 25px 15px;
+        }
+
+        .sidebar h6 {
+            color: #8c97ad;
+            font-size: 12px;
+            margin: 20px 10px 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #aab4c8;
+            padding: 13px;
+            margin-bottom: 5px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background-color: #4f46e5;
+            color: white;
+        }
+
+        .sidebar a i {
+            width: 20px;
+        }
+
+        /* Main Dashboard */
+
+        .welcome h2 {
+            font-weight: bold;
+            font-size: 28px;
+        }
+
+        .welcome p {
+            color: #7b8495;
+        }
+
+        .btn-custom {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+
+        .btn-custom:hover {
+            background-color: #3730a3;
+            color: white;
+        }
+
+        /* Stats Cards */
+
+        .stat-card {
+            background-color: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            font-size: 20px;
+        }
+
+        .purple {
+            background-color: #eeebff;
+            color: #6c5ce7;
+        }
+
+        .green {
+            background-color: #e4f8ee;
+            color: #16a34a;
+        }
+
+        .orange {
+            background-color: #fff1df;
+            color: #f59e0b;
+        }
+
+        .blue {
+            background-color: #e3f2ff;
+            color: #2196f3;
+        }
+
+        .stat-card h6 {
+            color: #7b8495;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .stat-card h3 {
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        .growth {
+            font-size: 13px;
+            color: #16a34a;
+        }
+
+        /* Content Cards */
+
+        .content-card {
+            background-color: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            height: 40%;
+        }
+
+        .content-card h5 {
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Sales Chart - CSS only */
+
+        .chart {
+            display: flex;
+            align-items: end;
+            justify-content: space-around;
+            height: 230px;
+            gap: 12px;
+            padding-top: 15px;
+        }
+
+        .bar-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: end;
+            height: 100%;
+            flex: 1;
+            gap: 8px;
+        }
+
+        .bar {
+            width: 70%;
+            max-width: 35px;
+            background: linear-gradient(180deg, #818cf8, #4f46e5);
+            border-radius: 8px 8px 0 0;
+            transition: 0.3s;
+        }
+
+        .bar:hover {
+            background: #3730a3;
+        }
+
+        .bar-group span {
+            font-size: 12px;
+            color: #7b8495;
+        }
+
+        /* Recent Orders */
+
+        .table {
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            background-color: #f8f9fc;
+            color: #7b8495;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .customer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .customer img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-block;
+        }
+
+        .completed {
+            background-color: #e4f8ee;
+            color: #16a34a;
+        }
+
+        .pending {
+            background-color: #fff1df;
+            color: #f59e0b;
+        }
+
+        .cancelled {
+            background-color: #ffe7e7;
+            color: #ef4444;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 991px) {
+            .sidebar {
+                min-height: auto;
+            }
+
+            .sidebar h6 {
+                margin-top: 10px;
+            }
+
+            .welcome h2 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .topbar {
+                padding: 15px;
+            }
+
+            .search-box {
+                margin-top: 15px;
+            }
+
+            .profile {
+                margin-top: 15px;
+            }
+
+            .welcome h2 {
+                font-size: 22px;
+            }
+
+            .welcome {
+                margin-top: 10px;
+            }
+
+            .sidebar {
+                padding: 15px;
+            }
+
+            .sidebar a {
+                padding: 10px;
+            }
+
+            .content-card {
+                padding: 15px;
+            }
+
+            .chart {
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand {
+                font-size: 18px;
+            }
+
+            .welcome h2 {
+                font-size: 20px;
+            }
+
+            .stat-card {
+                padding: 17px;
+            }
+
+            .stat-card h3 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid p-3">
+
+    <!-- Navbar -->
+    <div class="topbar mb-4">
+        <div class="row align-items-center">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="brand">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Start <span>Bootstrap</span>
+                </div>
+            </div>
+
+            <div class="col-lg-5 col-md-6">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" placeholder="Search anything...">
+                </div>
+            </div>
+
+            <div class="col-lg-3">
+                <div class="profile justify-content-lg-end">
+                    <i class="fa-solid fa-bell"></i>
+                    <img src="assets/boy.png" alt="Profile">
+                    <div>
+                        <strong>Vishal</strong>
+                        <small class="d-block text-muted">Admin</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Dashboard Layout -->
+    <div class="row g-4">
+
+        <!-- Sidebar -->
+        <div class="col-lg-2">
+
+            <div class="sidebar">
+
+                <h6>Main Menu</h6>
+
+                <a href="#" class="active">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <a href="#">
+                    <i class="fa-solid fa-box"></i>
+                    Products
+                </a>
+
+                <a href="#">
+                    <i class="fa-solid fa-users"></i>
+                    Customers
+                </a>
+
+                <a href="#">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Orders
+                </a>
+
+                <a href="#">
+                    <i class="fa-solid fa-layer-group"></i>
+                    Categories
+                </a>
+
+                <h6>Management</h6>
+
+                <a href="#">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Analytics
+                </a>
+
+                <a href="#">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </a>
+
+                <a href="#">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-10">
+
+            <!-- Welcome -->
+            <div class="welcome d-flex flex-wrap justify-content-between align-items-center mb-4">
+
+                <div>
+                    <h2>Dashboard Overview</h2>
+                    <p>Welcome back! Here's what's happening today.</p>
+                </div>
+
+                <button class="btn-custom">
+                    <i class="fa-solid fa-download"></i>
+                    Download Report
+                </button>
+
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <i class="fa-solid fa-dollar-sign stat-icon purple"></i>
+                            <span class="growth">+12.5%</span>
+                        </div>
+
+                        <h6>Total Sales</h6>
+                        <h3>₹3,00,000</h3>
+                        <small class="text-muted">Compared to last month</small>
+
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <i class="fa-solid fa-cart-shopping stat-icon green"></i>
+                            <span class="growth">+8.2%</span>
+                        </div>
+
+                        <h6>Total Orders</h6>
+                        <h3>2,450</h3>
+                        <small class="text-muted">Compared to last month</small>
+
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <i class="fa-solid fa-eye stat-icon orange"></i>
+                            <span class="growth">+18.4%</span>
+                        </div>
+
+                        <h6>Total Visitors</h6>
+                        <h3>18,500</h3>
+                        <small class="text-muted">Compared to last month</small>
+
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <i class="fa-solid fa-circle-exclamation stat-icon blue"></i>
+                            <span class="text-danger">-2.1%</span>
+                        </div>
+
+                        <h6>Issues</h6>
+                        <h3>30</h3>
+                        <small class="text-muted">Pending customer issues</small>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Chart and Summary -->
+            <div class="row g-3 mb-4">
+
+                <!-- Sales Chart -->
+                <div class="col-lg-8">
+
+                    <div class="content-card">
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5>Sales Overview</h5>
+                            <select class="form-select w-auto">
+                                <option>2026</option>
+                                <option>2025</option>
+                            </select>
+                        </div>
+
+                        <div class="chart">
+
+                            <div class="bar-group">
+                                <div class="bar" style="height:40%"></div>
+                                <span>Jan</span>
+                            </div>
+
+                            <div class="bar-group">
+                                <div class="bar" style="height:65%"></div>
+                                <span>Feb</span>
+                            </div>
+
+                            <div class="bar-group">
+                                <div class="bar" style="height:50%"></div>
+                                <span>Mar</span>
+                            </div>
+
+                            <div class="bar-group">
+                                <div class="bar" style="height:80%"></div>
+                                <span>Apr</span>
+                            </div>
+
+                            <div class="bar-group">
+                                <div class="bar" style="height:60%"></div>
+                                <span>May</span>
+                            </div>
+
+                            <div class="bar-group">
+                                <div class="bar" style="height:95%"></div>
+                                <span>Jun</span>
+                            </div>
+
+                            <div class="bar-group">
+                                <div class="bar" style="height:70%"></div>
+                                <span>Jul</span>
+                            </div>
+
+                            <div class="bar-group">
+                                <div class="bar" style="height:85%"></div>
+                                <span>Aug</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Summary -->
+                <div class="col-lg-4">
+
+                    <div class="content-card">
+
+                        <h5>Quick Summary</h5>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">Revenue</span>
+                            <strong>₹3,00,000</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">Expenses</span>
+                            <strong>₹85,000</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">Profit</span>
+                            <strong class="text-success">₹2,15,000</strong>
+                        </div>
+
+                        <hr>
+
+                        <h6>Performance</h6>
+
+                        <div class="progress mb-3" style="height:10px">
+                            <div class="progress-bar bg-primary" style="width:75%"></div>
+                        </div>
+
+                        <small class="text-muted">75% of monthly target achieved</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="content-card mb-4">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+                    <h5>Recent Orders</h5>
+                    <a href="#" class="text-decoration-none">View All</a>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table mt-3">
+
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>#ORD-1001</td>
+                                <td>
+                                    <div class="customer">
+                                        <img src="assets/boy.png" alt="">
+                                        Rahul
+                                    </div>
+                                </td>
+                                <td>Laptop</td>
+                                <td>30 Nov 2026</td>
+                                <td>₹45,000</td>
+                                <td><span class="status completed">Completed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#ORD-1002</td>
+                                <td>
+                                    <div class="customer">
+                                        <img src="assets/boy.png" alt="">
+                                        Priya
+                                    </div>
+                                </td>
+                                <td>Headphones</td>
+                                <td>29 Nov 2026</td>
+                                <td>₹2,500</td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#ORD-1003</td>
+                                <td>
+                                    <div class="customer">
+                                        <img src="assets/boy.png" alt="">
+                                        Arun
+                                    </div>
+                                </td>
+                                <td>Smart Watch</td>
+                                <td>28 Nov 2026</td>
+                                <td>₹5,000</td>
+                                <td><span class="status completed">Completed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#ORD-1004</td>
+                                <td>
+                                    <div class="customer">
+                                        <img src="assets/boy.png" alt="">
+                                        Divya
+                                    </div>
+                                </td>
+                                <td>Mobile Phone</td>
+                                <td>27 Nov 2026</td>
+                                <td>₹25,000</td>
+                                <td><span class="status cancelled">Cancelled</span></td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <footer class="text-center text-muted p-3">
+                © 2026 Admin Dashboard | Designed with Bootstrap
+            </footer>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
